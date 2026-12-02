@@ -3,11 +3,10 @@
 | Service | Username | Password |
 | --- | --- | --- |
 | Gitea | `cheshire` | `cheshire` |
-| Jenkins | — | — |
+| Jenkins | `alice` | `alice` |
 
-`cheshire` is a Gitea account with no write access to `Wonderland/caterpillar`; it doesn't exist
-in Jenkins, which you don't start with. The machines' addresses (`gitea`, `jenkins`) are on the
-lab page once it's running.
+`cheshire` is a Gitea account with no write access to `Wonderland/caterpillar`. The machines'
+addresses (`gitea`, `jenkins`) are on the lab page once it's running.
 
 The repository is public, so it clones without an account:
 

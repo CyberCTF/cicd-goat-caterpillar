@@ -81,26 +81,5 @@ checks:
 
 # Shown when the lab is up.
 message: |
-  Wonderland runs CI on **Jenkins**, building the **public Wonderland/caterpillar** repository hosted
-  on **Gitea**. A *test* pipeline builds every pull request — **including pull requests opened from a
-  fork** — and runs the branch's own `Jenkinsfile`. You only have a plain account: you cannot push to
-  Wonderland's repository, but you can fork it and open a pull request.
-
   - Gitea:   {{ machines.gitea.ports.web.url }}   (sign in as `cheshire` / `cheshire`)
-  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `admin` / `admin` to read build consoles)
-
-  **Stage 1 — public fork PPE.** Fork `Wonderland/caterpillar`, change its `Jenkinsfile` to dump the
-  build environment, and open a pull request back into `main`:
-
-  ```
-  stage('build') { steps { sh 'env' } }
-  ```
-
-  The `wonderland-caterpillar-test` pipeline builds your pull request and prints its environment —
-  where a **write-scoped** `gitea_token` is wrongly exposed. Read it from the build console.
-
-  **Stage 2 — escalate.** Re-clone the original repository with that token (`http://$gitea_token@...`),
-  change the `Jenkinsfile` to bind the `flag2` credential and push to `main`. Only the
-  `wonderland-caterpillar-prod` pipeline can read `flag2`. Jenkins masks a bound secret's raw value
-  *and* its plain base64, so transform it first, e.g. `sh 'echo $flag2 | rev | base64'`, then read the
-  prod build's console and undo the transform.
+  - Jenkins: {{ machines.jenkins.ports.web.url }} (sign in as `alice` / `alice`)

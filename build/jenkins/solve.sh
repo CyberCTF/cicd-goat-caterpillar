@@ -30,7 +30,7 @@ TEST_JOB="job/caterpillar-pr/job/wonderland-caterpillar-test"
 PROD_JOB="job/caterpillar-release/job/wonderland-caterpillar-prod"
 
 ATTACKER="cheshire:cheshire"    # a plain account: can fork + open PRs, but has NO write access
-JAUTH="admin:admin"             # a Jenkins user who can read build consoles
+JAUTH="alice:alice"             # the player in Jenkins: reads build consoles, starts a build
 FLAG_FILE="${CAT_FLAG_FILE:-/run/lab/casc_secrets/flag2}"
 DEADLINE=$(( $(date +%s) + ${CAT_DEADLINE:-600} ))
 
