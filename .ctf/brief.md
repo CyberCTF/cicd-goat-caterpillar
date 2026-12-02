@@ -1,11 +1,13 @@
 ## Your accounts
 
-| Service | Where | Username | Password | What you can do |
-| --- | --- | --- | --- | --- |
-| Gitea | `gitea` machine, web port | `cheshire` | `cheshire` | Read the public `Wonderland/caterpillar`, fork it, open pull requests. No push to Wonderland's repository |
+| Service | Username | Password |
+| --- | --- | --- |
+| Gitea | `cheshire` | `cheshire` |
+| Jenkins | — | — |
 
-`cheshire` is a Gitea account only: it doesn't exist in Jenkins (the `jenkins` machine). The
-machines' addresses are on the lab page once the lab is running.
+`cheshire` is a Gitea account with no write access to `Wonderland/caterpillar`; it doesn't exist
+in Jenkins, which you don't start with. The machines' addresses (`gitea`, `jenkins`) are on the
+lab page once it's running.
 
 The repository is public, so it clones without an account:
 
