@@ -5,6 +5,7 @@
   "description": "A Jenkins test pipeline builds every pull request to the public Wonderland/caterpillar repository on Gitea, including pull requests from forks, and exposes a write-scoped Gitea token to each build. With only a plain account, leak that token from a fork pull request, then use it to poison main so the prod pipeline exfiltrates the flag2 credential (OWASP CICD-SEC-4, public fork-based Poisoned Pipeline Execution).",
   "category": "cicd",
   "difficulty": 3,
+  "launch_minutes": 5,
   "evidence_kind": "SECRET",
   "capabilities": [
     "ppe-public-fork-jenkins"
